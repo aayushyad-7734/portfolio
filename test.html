@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A test page that confirms this subdomain serves files from the portfolio repo.">
+<title>Deploy check</title>
+<style>
+/* Hallmark · v2.0.0 · fast · theme: portfolio's own (preserved from index.html :root) · shape: single card · hero: statement · nav: none · footer: none · posture: restrained · surface: tinted · signature: the live hostname set as the headline's answer */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V3 · weakest: V, a check page has one job; kept to headline, host and three facts */
+/* waive 42: a one-screen utility page with no navigation by design */
+:root {
+  --paper: #faf6f1;
+  --ink: #1f1a1c;
+  --muted: #5f5752;
+  --accent: #b4466a;
+  --accent-deep: #8e3354;
+  --rule: rgba(31, 26, 28, 0.12);
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+main {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 3rem 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 11vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.host {
+  margin: 0.75rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.lede {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+dl {
+  margin: 2.5rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+dl div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+dt { color: var(--muted); font-size: 0.94rem; }
+dd { margin: 0; font-family: var(--mono); font-size: 0.94rem; overflow-wrap: anywhere; }
+
+.back {
+  display: inline-block;
+  margin-top: 2.25rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.back:hover { background: var(--accent-deep); }
+.back:active { transform: translateY(1px); }
+.back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .back { transition: none; }
+  .back:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>It works.</h1>
+  <p class="host" id="host">This subdomain is live</p>
+  <p class="lede">This file came from the portfolio repo on GitHub.</p>
+
+  <dl>
+    <div><dt>Path</dt><dd id="path">/test.html</dd></div>
+    <div><dt>Protocol</dt><dd id="proto">https</dd></div>
+    <div><dt>Deployed</dt><dd><time datetime="2026-12-27T16:26Z">27 Dec 2026, 21:56 IST</time></dd></div>
+  </dl>
+
+  <a class="back" href="/">Go to the homepage</a>
+</main>
+<script>
+  document.getElementById('host').textContent = location.hostname || 'opened as a local file';
+  document.getElementById('path').textContent = location.pathname;
+  document.getElementById('proto').textContent = location.protocol.replace(':', '');
+</script>
+</body>
+</html>
